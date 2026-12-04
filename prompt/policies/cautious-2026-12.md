@@ -2,7 +2,7 @@
 
 This policy takes a cautious reading of the NSA advisory of 2026-12-02 on moving to post-quantum cryptography (https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/). The advisory lists "elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA" for replacement. Filippo Valsorda reads that as a classical break of 256-bit curves (https://words.filippo.io/nsa-advisory/). Under this reading, traffic and signatures protected only by a 256-bit curve may be readable or forgeable now, so the plan includes containment as well as migration.
 
-The README must say this reading is not confirmed: the advisory names no curve, and the US agencies' joint statement says the findings are not an immediate and widespread threat. This policy is stricter than every national baseline in [national-baseline.md](national-baseline.md).
+The README must say this reading is not confirmed: the advisory names no curve, and the US agencies' [joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) says the findings are not an immediate and widespread threat. This policy is stricter than every national baseline in [national-baseline.md](national-baseline.md).
 
 ## Classification
 

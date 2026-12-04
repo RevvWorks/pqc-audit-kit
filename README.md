@@ -13,7 +13,7 @@ A free kit from [RevvWorks Inc.](https://revv.works) for app developers: prompts
 - **The promise:** the audit changes nothing. It makes no commits, rotates no secrets, and sends no write calls to any provider. It recommends; you decide.
 - **At your own risk:** this is a free starting point with no warranty and no liability accepted; see [About this kit](#about-this-kit).
 
-The prompts were written after the NSA's December 2026 advisory on moving to post-quantum cryptography. They apply to any policy, though: pick the cautious reading of that advisory, CNSA 2.0, or your national agency's baseline ([prompt/policies/](prompt/policies/)).
+The prompts were written after the [NSA's December 2026 advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) on moving to post-quantum cryptography. [Background reading](#background-reading) lists the sources. They apply to any policy, though: pick the cautious reading of that advisory, CNSA 2.0, or your national agency's baseline ([prompt/policies/](prompt/policies/)).
 
 ## Run it
 
@@ -71,6 +71,29 @@ tools/doctor.sh      # checks each tool and version, and says how to fix what's 
 asdf and mise users can keep their own Python: any 3.9+ works. Neither tool manages OpenSSL or jq well, so those come from Homebrew or the system package manager.
 
 Run the tool tests with `tools/tests/run.sh`. They are offline and use local fixtures.
+
+## Background reading
+
+The advisory and how to read it:
+
+- NSA, [NSA advises immediate transition to post-quantum cryptography to protect nation](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) (2026-12-02).
+- Filippo Valsorda, [his reading of the NSA advisory](https://words.filippo.io/nsa-advisory/): 256-bit curve exposure, stopgaps, and what to do first. The default policy follows it.
+- US agencies' [joint statement on recent advances in cryptographic and cybersecurity capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities): the findings are not an immediate and widespread threat.
+
+Quantum risk:
+
+- Michele Mosca and Marco Piani (evolutionQ), [Why the quantum threat should be treated as an accelerating material risk](https://www.evolutionq.com/post/why-the-quantum-threat-should-be-treated-as-an-accelerating-material-risk) (2026-11-19).
+- evolutionQ and the Global Risk Institute, [Quantum Briefing, November 2026](https://www.evolutionq.com/publications/quantum-briefing-november-2026).
+
+Standards and national guidance:
+
+- NIST, [the first three post-quantum standards: FIPS 203, 204 and 205](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards) (2024), and [IR 8547, the transition to post-quantum cryptography](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) (2026).
+- UK NCSC, [urgent action on migration to post-quantum cryptography](https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography), [post-quantum updates to its TLS guidance](https://www.ncsc.gov.uk/blogs/post-quantum-updates-to-our-tls-guidance), and [cryptographic agility](https://www.ncsc.gov.uk/blogs/cryptographic-agility-part-of-your-pqc-migration).
+- Canadian Centre for Cyber Security, [ITSP.40.111, cryptographic algorithms](https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111), and [ITSM.40.001, the PQC migration roadmap](https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001).
+
+Practical:
+
+- Cloudflare, [post-quantum support across its products](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/).
 
 ## About this kit
 
