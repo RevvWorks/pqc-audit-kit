@@ -101,7 +101,7 @@ Practical:
 
 **Use it at your own risk.** RevvWorks Inc. accepts no liability for its use or for anything that results from it. It gives no warranty that an audit run with it is complete or correct, and no guarantee that its recommendations are safe for your systems. An agent following these prompts can still make mistakes: read what it proposes to run, keep its tokens read-only, and have a qualified person review the report before acting on it. The kit is not professional security advice for any particular system.
 
-This is a one-time release. RevvWorks doesn't plan to maintain it or to take issues or pull requests. Fork it and make it your own.
+RevvWorks doesn't currently plan to maintain this repo or to take issues or pull requests. Fork it and make it your own.
 
 ## License
 
