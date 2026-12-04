@@ -1,0 +1,24 @@
+# Requests to one host by path and full user agent, with the TLS dimensions.
+# Rows whose key exchange group is classical name the clients that would
+# lose service if classical key exchange were turned off.
+# Variables: zone, from, to, host, limit (optional).
+query TlsByPathUa($zone: string!, $from: Time!, $to: Time!, $host: string!, $limit: uint64 = 50) {
+  viewer {
+    zones(filter: {zoneTag: $zone}) {
+      httpRequestsAdaptiveGroups(
+        limit: $limit
+        filter: {datetime_geq: $from, datetime_lt: $to, clientRequestHTTPHost: $host}
+        orderBy: [count_DESC]
+      ) {
+        count
+        dimensions {
+          clientRequestPath
+          userAgent
+          clientSSLProtocol
+          clientTLSKeyExchangeGroup
+          clientRequestHTTPProtocol
+        }
+      }
+    }
+  }
+}

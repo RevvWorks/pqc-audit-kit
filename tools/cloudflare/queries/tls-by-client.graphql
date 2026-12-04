@@ -1,0 +1,22 @@
+# Requests to one host by browser and OS, with the TLS dimensions.
+# Variables: zone, from, to, host, limit (optional).
+query TlsByClient($zone: string!, $from: Time!, $to: Time!, $host: string!, $limit: uint64 = 50) {
+  viewer {
+    zones(filter: {zoneTag: $zone}) {
+      httpRequestsAdaptiveGroups(
+        limit: $limit
+        filter: {datetime_geq: $from, datetime_lt: $to, clientRequestHTTPHost: $host}
+        orderBy: [count_DESC]
+      ) {
+        count
+        dimensions {
+          userAgentBrowser
+          userAgentOS
+          clientSSLProtocol
+          clientTLSKeyExchangeGroup
+          clientRequestHTTPProtocol
+        }
+      }
+    }
+  }
+}

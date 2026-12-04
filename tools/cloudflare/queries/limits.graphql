@@ -1,0 +1,16 @@
+# The plan's limits for httpRequestsAdaptiveGroups on one zone: the longest
+# range per query and how far back data is kept. Variables: zone.
+query Limits($zone: string!) {
+  viewer {
+    zones(filter: {zoneTag: $zone}) {
+      settings {
+        httpRequestsAdaptiveGroups {
+          enabled
+          maxDuration
+          maxPageSize
+          notOlderThan
+        }
+      }
+    }
+  }
+}

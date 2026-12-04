@@ -1,0 +1,5 @@
+Fix group,Layer,Location,Algorithm,Key size / mode,Usage,What this means,Data class,Client,Server,Conf.,Auth.,Control,Fix,Target / stopgap
+Edge TLS,CDN,dns: www.example.com,ECDHE X25519,X25519,Browser to edge key exchange,Recorded traffic can be decrypted later | by a quantum computer,customer personal,Browsers,CDN edge,CRITICAL,not at risk,—,Turn on hybrid key exchange,X25519MLKEM768
+Edge TLS,CDN,dns: api.example.com,ECDHE P-256,P-256,API client key exchange,Older clients fall back to classical key exchange,credentials,API clients,CDN edge,CRITICAL – vendor-blocked,not at risk,Vendor SDK,Wait for SDK release,Stopgap: shorter session lifetime
+Database,Postgres,config/db.example,TLS 1.2 ECDHE,P-256,App to database,Database link uses classical key exchange,Credentials,App,Managed Postgres,Medium,stopgap,sslmode=verify-full,Require TLS 1.3 at the provider,TLS 1.3 hybrid
+Signing,App,lib/token.example,HMAC-SHA256,256-bit key,Session tokens,Symmetric MAC is not at quantum risk,Internal,App,App,not at risk,Low,,No change,—

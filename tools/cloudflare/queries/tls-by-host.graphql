@@ -1,0 +1,21 @@
+# Requests per host by TLS version, key exchange group and HTTP version.
+# Variables: zone (zone ID), from, to (2026-01-01T00:00:00Z), limit (optional).
+query TlsByHost($zone: string!, $from: Time!, $to: Time!, $limit: uint64 = 100) {
+  viewer {
+    zones(filter: {zoneTag: $zone}) {
+      httpRequestsAdaptiveGroups(
+        limit: $limit
+        filter: {datetime_geq: $from, datetime_lt: $to}
+        orderBy: [count_DESC]
+      ) {
+        count
+        dimensions {
+          clientRequestHTTPHost
+          clientSSLProtocol
+          clientTLSKeyExchangeGroup
+          clientRequestHTTPProtocol
+        }
+      }
+    }
+  }
+}
